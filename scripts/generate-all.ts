@@ -8,7 +8,9 @@ const MATH_TARGET = Number(process.env.MATH_TARGET || 9200);
 const MAX_ATTEMPTS_MULTIPLIER = 6;
 
 function signature(q: GeneratedQuestion): string {
-  return `${q.prompt}|${q.choiceA}|${q.choiceB}|${q.choiceC}|${q.choiceD}`;
+  // Choice order is shuffled per attempt, so sort it: the same question with
+  // reshuffled choices is still a duplicate.
+  return `${q.prompt}|${[q.choiceA, q.choiceB, q.choiceC, q.choiceD].sort().join("|")}`;
 }
 
 function generateMath(target: number): GeneratedQuestion[] {
