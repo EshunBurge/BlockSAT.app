@@ -15,7 +15,10 @@ import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 import { createServerClient } from "@supabase/ssr";
 
-const DEV_AUTH = process.env.NEXT_PUBLIC_DEV_AUTH === "true";
+// Dev auth hands out verification/reset links in API responses and signs
+// sessions with a fallback secret, so it must never run in production.
+const DEV_AUTH =
+  process.env.NEXT_PUBLIC_DEV_AUTH === "true" && process.env.NODE_ENV !== "production";
 const SESSION_COOKIE = "blocksat_session";
 const JWT_SECRET = new TextEncoder().encode(
   process.env.SUPABASE_SERVICE_ROLE_KEY || "dev-insecure-secret-change-me"

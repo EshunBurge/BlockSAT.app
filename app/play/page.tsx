@@ -69,10 +69,13 @@ export default function PlayPage() {
   const startGame = (focus: PracticeFocus, difficulty: Difficulty) => {
     setSetup({ focus, difficulty });
     setQuestionDismissed(false);
+    setSessionId(null);
+    setGameEnded(null);
     initGame();
     fetch("/api/game/start", { method: "POST" })
-      .then((r) => r.json())
-      .then((d) => setSessionId(d.sessionId));
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("start failed"))))
+      .then((d) => setSessionId(d.sessionId))
+      .catch(() => toast.error("Couldn't start a tracked game. Check your connection and sign-in; progress won't be saved."));
   };
 
   useEffect(() => {
@@ -171,8 +174,9 @@ export default function PlayPage() {
           sessionCorrectStreak: correctStreak,
         }),
       })
-        .then((r) => r.json())
+        .then((r) => r.json().catch(() => ({})))
         .then((data) => {
+          if (data.error) toast.error("Your result couldn't be saved.");
           setGameEnded({ xpEarned: data.xpEarned ?? 0, newAchievements: data.newAchievements ?? [] });
           if (data.newAchievements?.length) {
             play("achievement");
