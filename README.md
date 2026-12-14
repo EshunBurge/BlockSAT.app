@@ -20,7 +20,18 @@ npx prisma db seed          # load the question bank
 npm run dev
 ```
 
-Useful scripts: `npm run lint`, `npm run typecheck`, `npm run build`.
+Useful scripts: `npm run lint`, `npm run typecheck`, `npm run build`, `npm run questions:test`.
+
+### Question generator
+
+`lib/questions` is a seeded engine that builds verified Math questions from templates (15 templates across all seven topics, difficulty levels 1-10). Wrong choices come from modeled student mistakes, and every answer is recomputed a second way before a question is emitted.
+
+```bash
+npm run questions:generate -- --count 500 --seed 42 --topics ALGEBRA,GEOMETRY --levels 4-8 --out q.json
+npm run questions:test
+```
+
+The game also creates these on demand: `ALGO_QUESTION_RATE` (default `0.25`) is the share of Math requests served by a freshly generated question; set it to `0` to turn that off.
 
 Dev auth (email and password with a cookie session) only works outside production. Verification and reset links are shown on screen instead of emailed.
 
