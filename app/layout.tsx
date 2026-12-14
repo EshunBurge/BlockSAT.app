@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,9 +14,24 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const DESCRIPTION =
+  "Answer SAT-style questions to unlock puzzle pieces in an original block-stacking game. Studying becomes the progression mechanic.";
+
 export const metadata: Metadata = {
-  title: "BlockSAT — Study. Stack. Score.",
-  description: "Answer SAT-style questions to unlock puzzle pieces in an original block-stacking game. Studying becomes the progression mechanic.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "BlockSAT — Study. Stack. Score.", template: "%s | BlockSAT" },
+  description: DESCRIPTION,
+  applicationName: "BlockSAT",
+  icons: { icon: "/icon-192.png", apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "BlockSAT", statusBarStyle: "black-translucent" },
+  openGraph: {
+    type: "website",
+    siteName: "BlockSAT",
+    title: "BlockSAT — Study. Stack. Score.",
+    description: DESCRIPTION,
+    images: [{ url: "/logo.png", width: 1683, height: 263, alt: "BlockSAT" }],
+  },
+  twitter: { card: "summary", title: "BlockSAT — Study. Stack. Score.", description: DESCRIPTION },
 };
 
 // `viewportFit: "cover"` lets the app draw edge-to-edge on notched/rounded

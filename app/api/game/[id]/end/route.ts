@@ -35,23 +35,44 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const body = await req.json();
   const parsed = schema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
-  const { score, linesCleared, longestCombo, questionsCorrect, questionsTotal, durationMs, sessionCorrectStreak } = parsed.data;
+  const { score, linesCleared, longestCombo, questionsTotal, sessionCorrectStreak } = parsed.data;
+  const questionsCorrect = Math.min(parsed.data.questionsCorrect, questionsTotal);
 
   const gameSession = await prisma.gameSession.findUnique({ where: { id } });
   if (!gameSession || gameSession.profileId !== session.userId) {
     return NextResponse.json({ error: "Game session not found." }, { status: 404 });
   }
 
+  // A game can only be finalized once, otherwise score/XP could be replayed.
+  if (gameSession.endedAt) {
+    return NextResponse.json({ error: "Game already ended." }, { status: 409 });
+  }
+
+  // Pieces are only earned by answering correctly (3 per correct answer), so
+  // reject results that are impossible for the number of questions answered.
+  const maxPieces = questionsCorrect * 3;
+  const maxScore = Math.max(1, maxPieces) * 2500;
+  if (score > maxScore || linesCleared > maxPieces * 16 || longestCombo > linesCleared) {
+    return NextResponse.json({ error: "Invalid game result." }, { status: 400 });
+  }
+
+  // Trust the server clock, not the client, for how long the game ran.
+  const now = new Date();
+  const durationMs = Math.min(now.getTime() - gameSession.startedAt.getTime(), 1000 * 60 * 60 * 6);
+
   const xpEarned =
     XP_REWARDS.gameCompleted + linesCleared * XP_REWARDS.lineClear + longestCombo * XP_REWARDS.comboBonus;
 
-  await prisma.gameSession.update({
-    where: { id },
-    data: { score, linesCleared, longestCombo, questionsCorrect, questionsTotal, xpEarned, durationMs, endedAt: new Date() },
+  // Atomic claim: only one concurrent request can flip endedAt from null.
+  const claimed = await prisma.gameSession.updateMany({
+    where: { id, endedAt: null },
+    data: { score, linesCleared, longestCombo, questionsCorrect, questionsTotal, xpEarned, durationMs, endedAt: now },
   });
+  if (claimed.count === 0) {
+    return NextResponse.json({ error: "Game already ended." }, { status: 409 });
+  }
 
   const profile = await prisma.profile.findUniqueOrThrow({ where: { id: session.userId } });
-  const now = new Date();
   let streak = profile.streak;
   if (!profile.lastPlayedAt) {
     streak = 1;
