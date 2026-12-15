@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gold" data-skin="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play BlockSAT: answer SAT questions, stack blocks</title>
+<meta name="description" content="Play BlockSAT in your browser. Answer SAT-style Reading and Math questions to unlock block pieces. Works offline and installs like an app.">
+<meta name="theme-color" content="#070707">
+<meta property="og:site_name" content="BlockSAT">
+<meta property="og:title" content="Play BlockSAT">
+<meta property="og:description" content="Answer an SAT question, unlock three pieces, clear the board. Free, offline-ready, no account.">
+<meta property="og:image" content="https://eshunburge.github.io/BlockSAT.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BlockSAT">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/game.css">
+</head>
+<body class="game-page">
+<a class="skip" href="#board">Skip to the board</a>
+<div class="game" id="game">
+  <header class="g-top">
+    <a class="brand" href="../" aria-label="BlockSAT home"><img src="../assets/logo.png" alt="BlockSAT" width="150" height="23"></a>
+    <div class="hud" aria-label="Game status">
+      <div class="stat"><span class="k">Score</span><b id="score">0</b></div>
+      <div class="stat"><span class="k">Best</span><b id="best">0</b></div>
+      <div class="stat combo" id="combo-stat" hidden><span class="k">Combo</span><b id="combo">x0</b></div>
+    </div>
+    <div class="g-actions">
+      <button class="icon-btn" id="btn-progress" type="button" aria-label="Progress and achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg></button>
+      <button class="icon-btn" id="btn-sound" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+      <button class="icon-btn" id="btn-settings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+    </div>
+  </header>
+
+  <div class="xpbar" aria-label="Level progress"><span class="lv" id="lv">Lv 1</span><div class="track"><i id="xpfill"></i></div><span class="xpn" id="xpn">0 / 100 XP</span></div>
+
+  <main class="stage" id="stage" data-phase="idle">
+    <section class="qcard" id="qcard" aria-live="polite" aria-label="Question">
+      <div class="q-meta" id="q-meta"></div>
+      <div class="q-passage" id="q-passage" hidden tabindex="0" aria-label="Reading passage"></div>
+      <p class="q-prompt" id="q-prompt"></p>
+      <div class="q-choices" id="q-choices" role="group" aria-label="Answer choices"></div>
+      <div class="q-result" id="q-result" hidden>
+        <p class="verdict" id="q-verdict"></p>
+        <p class="explain" id="q-explain"></p>
+        <button class="btn btn-gold" id="q-next" type="button" hidden>Next question</button>
+      </div>
+    </section>
+
+    <section class="play" aria-label="Board">
+      <div class="board-wrap" id="board-wrap">
+        <div class="board" id="board" role="group" aria-label="Game board, 8 by 8"></div>
+        <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+        <div class="banner" id="banner" aria-hidden="true"></div>
+        <div class="gate" id="gate"><p id="gate-text">Answer the question to unlock your pieces.</p></div>
+      </div>
+      <div class="tray" id="tray" role="group" aria-label="Your pieces"></div>
+      <p class="hint" id="hint">Drag a piece onto the board, or tap a piece and then a spot. Arrow keys and Enter work too.</p>
+    </section>
+  </main>
+</div>
+
+<div class="sr" id="live" aria-live="polite" role="status"></div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Overlays -->
+<div class="overlay" id="ov-start" role="dialog" aria-modal="true" aria-labelledby="start-title">
+  <div class="sheet">
+    <img class="sheet-logo" src="../assets/logo.png" alt="" width="170" height="26">
+    <h1 id="start-title">Ready to play?</h1>
+    <p class="sheet-sub" id="start-sub">Every piece starts locked. Answer to unlock three.</p>
+    <fieldset class="seg" id="seg-subject"><legend>What to practice</legend>
+      <label><input type="radio" name="subject" value="MIXED" checked><span>Mixed</span></label>
+      <label><input type="radio" name="subject" value="MATH"><span>Math</span></label>
+      <label><input type="radio" name="subject" value="READING"><span>Reading</span></label>
+    </fieldset>
+    <div class="menu">
+      <button class="btn btn-gold" id="m-practice" type="button">Start practice<small>Questions adapt to you</small></button>
+      <button class="btn btn-ghost" id="m-daily" type="button">Daily challenge<small id="m-daily-sub">Ten questions, same for everyone</small></button>
+      <button class="btn btn-ghost" id="m-review" type="button" hidden>Review misses<small id="m-review-sub"></small></button>
+    </div>
+    <div class="sheet-foot">
+      <span id="m-streak"></span>
+      <span class="grow"></span>
+      <button class="linkbtn" id="m-progress" type="button">Progress</button>
+      <button class="linkbtn" id="m-settings" type="button">Settings</button>
+      <button class="linkbtn" id="m-install" type="button" data-install hidden>Install app</button>
+    </div>
+    <p class="fine">Progress is saved on this device. <a href="../">Back to site</a></p>
+  </div>
+</div>
+
+<div class="overlay" id="ov-over" role="dialog" aria-modal="true" aria-labelledby="over-title" hidden>
+  <div class="sheet">
+    <h2 id="over-title">Game over</h2>
+    <p class="sheet-sub" id="over-sub"></p>
+    <div class="big-score"><span class="k">Final score</span><b id="over-score">0</b><em id="over-best" hidden>New best!</em></div>
+    <dl class="grid-stats" id="over-stats"></dl>
+    <div class="xp-line" id="over-xp"></div>
+    <div class="menu row">
+      <button class="btn btn-gold" id="o-again" type="button">Play again</button>
+      <button class="btn btn-ghost" id="o-review" type="button" hidden>See what you missed</button>
+      <button class="btn btn-ghost" id="o-share" type="button" hidden>Copy result</button>
+      <button class="btn btn-ghost" id="o-menu" type="button">Menu</button>
+    </div>
+    <div class="missed" id="over-missed" hidden></div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-progress" role="dialog" aria-modal="true" aria-labelledby="prog-title" hidden>
+  <div class="sheet wide">
+    <button class="close" data-close type="button" aria-label="Close">&times;</button>
+    <h2 id="prog-title">Your progress</h2>
+    <div class="prog-top" id="prog-top"></div>
+    <h3>Skills</h3>
+    <p class="fine">A rating of 5 means you get about half of the level 5 questions right. It is practice feedback, not a predicted SAT score.</p>
+    <div class="skills" id="skills"></div>
+    <h3>Achievements</h3>
+    <div class="ach" id="ach"></div>
+    <h3>Unlocks</h3>
+    <div class="unlocks" id="unlocks"></div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-settings" role="dialog" aria-modal="true" aria-labelledby="set-title" hidden>
+  <div class="sheet">
+    <button class="close" data-close type="button" aria-label="Close">&times;</button>
+    <h2 id="set-title">Settings</h2>
+    <div class="field"><label for="s-theme">Board theme</label><select id="s-theme"></select></div>
+    <div class="field"><label for="s-skin">Piece style</label><select id="s-skin"></select></div>
+    <label class="switch"><input type="checkbox" id="s-sound"><span>Sound effects</span></label>
+    <label class="switch"><input type="checkbox" id="s-haptics"><span>Vibration on supported phones</span></label>
+    <label class="switch"><input type="checkbox" id="s-motion"><span>Reduce motion</span></label>
+    <p class="fine">Unlock more themes and styles by leveling up.</p>
+    <div class="menu row">
+      <button class="btn btn-ghost" id="s-install" type="button" data-install hidden>Install app</button>
+      <button class="btn btn-ghost" id="s-export" type="button">Export progress</button>
+      <label class="btn btn-ghost filebtn">Import progress<input type="file" id="s-import" accept="application/json" hidden></label>
+      <button class="btn btn-ghost danger" id="s-reset" type="button">Reset everything</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/engine.js"></script>
+<script src="../assets/site.js" data-root="../"></script>
+<script src="../assets/game.js"></script>
+<noscript><p style="padding:2rem;text-align:center">BlockSAT needs JavaScript to run the game.</p></noscript>
+</body>
+</html>

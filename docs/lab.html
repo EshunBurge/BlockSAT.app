@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question lab: make SAT practice worksheets | BlockSAT</title>
+<meta name="description" content="Generate printable SAT-style Math and Reading worksheets with an answer key. Pick topics and difficulty, then print or save as PDF. Free, no account.">
+<meta name="theme-color" content="#070707">
+<meta property="og:site_name" content="BlockSAT">
+<meta property="og:title" content="BlockSAT question lab">
+<meta property="og:description" content="Make printable SAT-style practice worksheets with an answer key. Free, no account.">
+<meta property="og:image" content="https://eshunburge.github.io/BlockSAT.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<script>document.documentElement.className+=" js"</script>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lab.css">
+</head>
+<body class="lab-page">
+<div id="progress-bar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="BlockSAT home"><img src="assets/logo.png" alt="BlockSAT" width="180" height="28"></a>
+    <nav aria-label="Main"><a href="play/">Play</a><a href="lab.html" aria-current="page">Question lab</a><a href="download.html">Download</a><a href="about.html">About</a><a class="nav-cta" href="#" data-web-app hidden>Play with an account</a></nav>
+  </header>
+  <main id="main">
+    <div class="page-head">
+      <h1>Question lab</h1>
+      <p class="lede">Build a practice worksheet in seconds. Every Math answer is computed two ways before it is shown, and every wrong choice is a real student mistake. Print it, save it as a PDF, or share the link.</p>
+    </div>
+
+    <div class="lab">
+      <form class="controls" id="controls" aria-label="Worksheet settings">
+        <fieldset class="seg" id="f-subject"><legend>Subject</legend>
+          <label><input type="radio" name="subject" value="MATH" checked><span>Math</span></label>
+          <label><input type="radio" name="subject" value="READING"><span>Reading</span></label>
+          <label><input type="radio" name="subject" value="MIXED"><span>Mixed</span></label>
+        </fieldset>
+
+        <fieldset class="topics-pick" id="f-topics"><legend>Topics</legend><div id="topic-list"></div>
+          <div class="mini"><button type="button" class="linkbtn" id="t-all">Select all</button><button type="button" class="linkbtn" id="t-none">Clear</button></div>
+        </fieldset>
+
+        <div class="row2">
+          <div class="field"><label for="f-min">Easiest level</label><select id="f-min"></select></div>
+          <div class="field"><label for="f-max">Hardest level</label><select id="f-max"></select></div>
+        </div>
+        <p class="fine" id="level-note">Levels run from 1 (easy) to 10 (hard).</p>
+
+        <div class="row2">
+          <div class="field"><label for="f-count">How many questions</label><input id="f-count" type="number" min="1" max="40" value="10"></div>
+          <div class="field"><label for="f-seed">Seed</label><div class="seedrow"><input id="f-seed" type="number" min="0" max="999999" value="1"><button type="button" class="btn btn-ghost" id="f-newseed" aria-label="New random seed">New</button></div></div>
+        </div>
+        <p class="fine">The same settings and seed always make the same worksheet, so you can recreate it later.</p>
+
+        <div class="field"><label for="f-title">Worksheet title</label><input id="f-title" type="text" maxlength="60" value="SAT practice"></div>
+        <label class="switch"><input type="checkbox" id="f-key" checked><span>Include answer key</span></label>
+        <label class="switch"><input type="checkbox" id="f-expl" checked><span>Explain each answer in the key</span></label>
+        <label class="switch"><input type="checkbox" id="f-name" checked><span>Name and date lines</span></label>
+
+        <button class="btn btn-gold" id="f-go" type="submit">Make worksheet</button>
+      </form>
+
+      <section class="output" aria-label="Worksheet preview">
+        <div class="out-actions" id="out-actions" hidden>
+          <button class="btn btn-gold" type="button" id="a-print">Print or save as PDF</button>
+          <button class="btn btn-ghost" type="button" id="a-copy">Copy as text</button>
+          <button class="btn btn-ghost" type="button" id="a-csv">Download CSV</button>
+          <button class="btn btn-ghost" type="button" id="a-link">Copy link</button>
+          <span class="said" id="said" role="status"></span>
+        </div>
+        <div class="paper" id="paper"><p class="placeholder" id="placeholder">Choose your settings, then select Make worksheet.</p></div>
+      </section>
+    </div>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <span>&copy; <span data-year>2026</span> BlockSAT. Not affiliated with the College Board.</span>
+    <div>
+      <a href="play/">Play</a>
+      <a href="lab.html">Question lab</a>
+      <a href="download.html">Download</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://www.instagram.com/blocksat.app/" data-instagram rel="noopener">Instagram</a>
+      <a href="https://github.com/EshunBurge/BlockSAT.app" rel="noopener">GitHub</a>
+      <a href="mailto:support@blocksat.app">support@blocksat.app</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/engine.js"></script>
+<script src="assets/site.js" data-root="./"></script>
+<script src="assets/lab.js"></script>
+</body>
+</html>

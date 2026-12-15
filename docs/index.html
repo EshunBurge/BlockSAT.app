@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockSAT: answer SAT questions to unlock puzzle pieces</title>
+<meta name="description" content="BlockSAT is a block-stacking puzzle game where every piece starts locked. Answer an SAT Reading or Math question to earn three. Free, works offline, installs like an app.">
+<meta name="theme-color" content="#070707">
+<meta property="og:site_name" content="BlockSAT">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BlockSAT: answer a question, unlock your pieces">
+<meta property="og:description" content="A block-stacking puzzle game where every piece starts locked. Answer an SAT Reading or Math question to earn three.">
+<meta property="og:image" content="https://eshunburge.github.io/BlockSAT.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<script>document.documentElement.className+=" js"</script>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="progress-bar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="BlockSAT home"><img src="assets/logo.png" alt="BlockSAT" width="180" height="28"></a>
+    <nav aria-label="Main"><a href="play/">Play</a><a href="lab.html">Question lab</a><a href="download.html">Download</a><a href="about.html">About</a><a class="nav-cta" href="#" data-web-app hidden>Play with an account</a></nav>
+  </header>
+  <main id="main">
+    <div class="hero-wrap">
+      <div class="hero-fx" id="hero-fx"></div>
+      <section class="hero">
+        <div>
+          <h1><span class="w" style="animation-delay:0ms">Answer</span> <span class="w" style="animation-delay:70ms">a</span> <span class="w" style="animation-delay:140ms">question.</span> <span class="w" style="animation-delay:260ms">Unlock</span> <span class="w" style="animation-delay:330ms">your</span> <span class="w" style="animation-delay:400ms">pieces.</span></h1>
+          <p class="lede">BlockSAT is a block-stacking puzzle where <strong>every piece starts locked</strong>. Get an SAT Reading or Math question right and you earn three pieces to place on the board.</p>
+          <p class="rotator">Today you could practice <b data-rotate="Algebra|Inference|Geometry|Vocabulary in context|Functions|Evidence|Statistics|Word problems">Algebra</b></p>
+          <div class="actions">
+            <a class="btn btn-gold pulse" href="play/">Play now, free</a>
+            <a class="btn btn-ghost" href="lab.html">Make a worksheet</a>
+            <button class="btn btn-ghost" type="button" data-install hidden>Install app</button>
+          </div>
+          <p class="status">No account needed. Progress saves on your device. <span data-ios-hint hidden>On iPhone: Share, then Add to Home Screen.</span></p>
+        </div>
+
+        <div class="demo tilt" id="demo">
+          <h2 id="demo-title">Try a round</h2>
+          <p class="demo-meta" id="demo-meta"></p>
+          <p class="passage" id="passage" hidden></p>
+          <p class="prompt" id="prompt"></p>
+          <div class="choices" id="choices" role="group" aria-labelledby="demo-title"></div>
+          <p class="feedback" id="feedback" aria-live="polite">Pick an answer to unlock your pieces.</p>
+          <div class="tray" id="tray"></div>
+          <div class="board" id="board" role="img" aria-label="Practice board"></div>
+          <div class="demo-foot">
+            <span id="board-note">Unlocked pieces drop onto the board when you tap them.</span>
+            <button class="linkbtn" id="next" hidden>Next question</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="statband reveal" aria-label="By the numbers">
+      <div><b data-engine="generators">0</b><span>question generators write new Math problems on demand</span></div>
+      <div><b data-engine="skills">0</b><span>skills tracked, from algebra to author's purpose</span></div>
+      <div><b data-engine="passages">0</b><span>original reading passages, each with six question types</span></div>
+      <div><b data-count="0">0</b><span>accounts, downloads, or fees to start playing</span></div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec reveal">How a round works</h2>
+      <div class="round">
+        <div class="reveal" style="--d:0ms"><h3>Answer</h3><p>Each round starts with one SAT-style question. Read it, pick a choice, and see why it is right or wrong.</p></div>
+        <div class="reveal" style="--d:120ms"><h3>Unlock</h3><p>A correct answer unlocks three pieces. A wrong one shows the explanation so you learn from it before the next try.</p></div>
+        <div class="reveal" style="--d:240ms"><h3>Stack</h3><p>Place pieces on the 8 by 8 board, clear rows and columns, and chain combos. When you run out, the next question is waiting.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec reveal">Questions that are written for you, and checked twice</h2>
+      <ol class="pipeline">
+        <li><h3>1. Pick the answer first</h3><p>The generator chooses the final answer, then builds the problem backward so there is exactly one clean solution.</p><code>x = 4 &rarr; 3(x + 2) &minus; 4</code></li>
+        <li><h3>2. Verify a second way</h3><p>The answer is recomputed by a different method, such as substitution or brute force. If the two disagree, the question is thrown away.</p><code>3(4 + 2) &minus; 4 = 14 &#10003;</code></li>
+        <li><h3>3. Write wrong answers from real mistakes</h3><p>Each wrong choice is the result of a mistake students actually make, like forgetting to distribute or flipping a sign.</p><code>forgot to distribute &rarr; 5</code></li>
+        <li><h3>4. Explain the trap</h3><p>After you answer, the explanation shows the steps and names the mistake behind the most tempting wrong choice.</p><code>Choosing 5: forgot the 3</code></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <div class="split">
+        <div>
+          <h2 class="sec reveal">It learns what you miss</h2>
+          <p class="reveal">BlockSAT keeps a rating for each skill and aims for questions you get right roughly two times in three: hard enough to learn from, easy enough to keep going. Weaker skills show up more often, and a question type you miss comes back a few questions later in a fresh version.</p>
+          <p class="reveal"><a class="btn btn-ghost" href="play/">See your own skill chart</a></p>
+        </div>
+        <div class="reveal">
+          <div class="skillviz" aria-label="Example skill chart">
+            <div><span>Algebra</span><i style="--w:82%;--d:0ms"></i><small>7.4</small></div>
+            <div><span>Geometry</span><i style="--w:46%;--d:120ms"></i><small>4.1</small></div>
+            <div><span>Inference</span><i style="--w:63%;--d:240ms"></i><small>5.7</small></div>
+            <div><span>Statistics</span><i style="--w:30%;--d:360ms"></i><small>2.9</small></div>
+          </div>
+          <p class="example-note">Example learner. Your chart appears after you play.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-label="Topics">
+      <h2 class="sec reveal">What you practice</h2>
+      <div class="marquee reveal" aria-label="Reading and Math topics">
+        <ul><li>Algebra</li><li>Main idea</li><li>Functions</li><li>Vocabulary in context</li><li>Geometry</li><li>Inference</li><li>Advanced math</li><li>Evidence</li><li>Data analysis</li><li>Author's purpose</li><li>Statistics</li><li>Command of evidence</li><li>Word problems</li>
+        <li aria-hidden="true">Algebra</li><li aria-hidden="true">Main idea</li><li aria-hidden="true">Functions</li><li aria-hidden="true">Vocabulary in context</li><li aria-hidden="true">Geometry</li><li aria-hidden="true">Inference</li><li aria-hidden="true">Advanced math</li><li aria-hidden="true">Evidence</li><li aria-hidden="true">Data analysis</li><li aria-hidden="true">Author's purpose</li><li aria-hidden="true">Statistics</li><li aria-hidden="true">Command of evidence</li><li aria-hidden="true">Word problems</li></ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec reveal">Use it your way</h2>
+      <div class="cards3">
+        <div class="fcard reveal" style="--d:0ms"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>In your browser</h3><p>Play right now. It works offline after the first visit and installs to your home screen or desktop.</p><a class="btn btn-gold" href="play/">Play now</a></div>
+        <div class="fcard reveal" style="--d:120ms"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></div><h3>On your computer</h3><p>The desktop app for Mac, Windows, and Linux opens BlockSAT in its own window and updates itself.</p><a class="btn btn-ghost" href="download.html">Get the desktop app</a></div>
+        <div class="fcard reveal" style="--d:240ms"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></div><h3>As a worksheet</h3><p>Teachers and tutors: pick topics and levels, then print a worksheet with an answer key.</p><a class="btn btn-ghost" href="lab.html">Open the question lab</a></div>
+      </div>
+    </section>
+
+    <section class="block progress">
+      <h2 class="sec reveal">Keep your streak going</h2>
+      <p class="reveal"><strong>Earn XP and level up</strong> from correct answers, line clears, and combos. Levels unlock board themes and piece styles, from Midnight to Galaxy.</p>
+      <p class="reveal">A new daily challenge appears every day, with the same ten questions for everyone. Finish it, share your result, and keep your day streak alive.</p>
+      <p class="reveal"><a class="btn btn-gold" href="play/">Start today's challenge</a></p>
+    </section>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <span>&copy; <span data-year>2026</span> BlockSAT. Not affiliated with the College Board.</span>
+    <div>
+      <a href="play/">Play</a>
+      <a href="lab.html">Question lab</a>
+      <a href="download.html">Download</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://www.instagram.com/blocksat.app/" data-instagram rel="noopener">Instagram</a>
+      <a href="https://github.com/EshunBurge/BlockSAT.app" rel="noopener">GitHub</a>
+      <a href="mailto:support@blocksat.app">support@blocksat.app</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/engine.js"></script>
+<script src="assets/site.js" data-root="./"></script>
+<script src="assets/fx.js"></script>
+</body>
+</html>

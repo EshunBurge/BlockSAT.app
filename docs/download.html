@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download BlockSAT for Mac, Windows, and Linux</title>
+<meta name="description" content="Get the BlockSAT desktop app for macOS, Windows, or Linux. Same account and progress as the web version.">
+<meta name="theme-color" content="#070707">
+<meta property="og:site_name" content="BlockSAT">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Download BlockSAT for Mac, Windows, and Linux">
+<meta property="og:description" content="Get the BlockSAT desktop app for macOS, Windows, or Linux. Same account and progress as the web version.">
+<meta property="og:image" content="https://eshunburge.github.io/BlockSAT.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<script>document.documentElement.className+=" js"</script>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="progress-bar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="BlockSAT home"><img src="assets/logo.png" alt="BlockSAT" width="180" height="28"></a>
+    <nav aria-label="Main"><a href="play/">Play</a><a href="lab.html">Question lab</a><a href="download.html" aria-current="page">Download</a><a href="about.html">About</a><a class="nav-cta" href="#" data-web-app hidden>Play with an account</a></nav>
+  </header>
+  <main id="main">
+    <section class="page-head">
+      <h1>Download BlockSAT for your computer</h1>
+      <p class="lede">The desktop app opens BlockSAT in its own window, remembers where you left off, and updates itself. It uses the same account as the web version.</p>
+    </section>
+
+    <section id="downloads" aria-label="Desktop downloads">
+      <p class="release-meta" id="release-meta" aria-live="polite">Checking for the latest version…</p>
+      <div class="platforms">
+        <div class="platform" data-os="mac">
+          <h2>macOS</h2>
+          <span class="tag"></span>
+          <p>macOS 11 or newer. Pick Apple silicon for Macs from late 2020 on, or Intel for older ones.</p>
+          <span class="status">Checking for the latest version…</span>
+          <a class="btn btn-gold" href="https://github.com/EshunBurge/BlockSAT.app/releases/latest" data-asset="mac-arm64" hidden>Download for Apple silicon (.dmg)</a>
+          <a class="btn btn-ghost" href="https://github.com/EshunBurge/BlockSAT.app/releases/latest" data-asset="mac-x64" hidden>Download for Intel (.dmg)</a>
+        </div>
+        <div class="platform" data-os="win">
+          <h2>Windows</h2>
+          <span class="tag"></span>
+          <p>Windows 10 or newer, 64-bit.</p>
+          <span class="status">Checking for the latest version…</span>
+          <a class="btn btn-gold" href="https://github.com/EshunBurge/BlockSAT.app/releases/latest" data-asset="win-x64" hidden>Download for Windows (.exe)</a>
+        </div>
+        <div class="platform" data-os="linux">
+          <h2>Linux</h2>
+          <span class="tag"></span>
+          <p>64-bit Linux. The AppImage runs on most systems without installing.</p>
+          <span class="status">Checking for the latest version…</span>
+          <a class="btn btn-gold" href="https://github.com/EshunBurge/BlockSAT.app/releases/latest" data-asset="linux-appimage" hidden>Download AppImage</a>
+          <a class="btn btn-ghost" href="https://github.com/EshunBurge/BlockSAT.app/releases/latest" data-asset="linux-deb" hidden>Download .deb for Debian and Ubuntu</a>
+        </div>
+      </div>
+      <noscript><p class="notice">Turn on JavaScript to see the latest installers, or open the <a href="https://github.com/EshunBurge/BlockSAT.app/releases/latest">releases page</a>.</p></noscript>
+    </section>
+
+    <div class="notice">
+      <strong>Prefer your browser?</strong> BlockSAT runs in any modern browser, works offline after the first visit, and installs like an app on phones and computers. <a href="play/">Play now</a>.
+      <button class="linkbtn" type="button" data-install hidden>Install the web app</button>
+      <span class="ios-hint" data-ios-hint hidden>On iPhone or iPad: tap Share, then Add to Home Screen.</span>
+    </div>
+
+    <section class="notes prose">
+      <h2>Opening the app for the first time</h2>
+      <p>BlockSAT's installers aren't signed with a paid developer certificate yet, so your computer may show a warning the first time. The app is the same one built from the public source code on GitHub.</p>
+      <h3>macOS</h3>
+      <p>Open the .dmg and drag BlockSAT to Applications. If macOS says it can't be opened, right-click the app, choose Open, then choose Open again. Updates may need a fresh download until the app is signed.</p>
+      <h3>Windows</h3>
+      <p>If SmartScreen says it protected your PC, choose More info, then Run anyway.</p>
+      <h3>Linux</h3>
+      <p>For the AppImage, make it executable (right-click, Properties, Allow executing, or run <code>chmod +x</code>) and open it. The .deb installs with your software center or <code>sudo apt install ./BlockSAT-*.deb</code>.</p>
+      <h2>Need help?</h2>
+      <p>Write to <a href="mailto:support@blocksat.app">support@blocksat.app</a> or <a href="https://github.com/EshunBurge/BlockSAT.app/issues/new">open an issue on GitHub</a>.</p>
+    </section>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <span>&copy; <span data-year>2026</span> BlockSAT. Not affiliated with the College Board.</span>
+    <div>
+      <a href="play/">Play</a>
+      <a href="lab.html">Question lab</a>
+      <a href="download.html">Download</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://www.instagram.com/blocksat.app/" data-instagram rel="noopener">Instagram</a>
+      <a href="https://github.com/EshunBurge/BlockSAT.app" rel="noopener">GitHub</a>
+      <a href="mailto:support@blocksat.app">support@blocksat.app</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" data-root="./"></script>
+</body>
+</html>
