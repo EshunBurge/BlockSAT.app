@@ -1,5 +1,5 @@
 /* BlockSAT service worker: makes the site and game work offline. Bump VERSION when shipping changes. */
-const VERSION = "2026-12-14.4";
+const VERSION = "2026-12-23.1";
 const CACHE = "blocksat-" + VERSION;
 const SHELL = [
   "./", "index.html", "play/", "lab.html", "download.html", "about.html", "privacy.html", "terms.html", "404.html", "offline.html",
